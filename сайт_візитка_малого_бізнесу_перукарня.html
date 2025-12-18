@@ -1,0 +1,117 @@
+<!-- Сайт розроблено студентом Володимиром Токарем, група ФІТ-2-2 -->
+<!-- ===== index.html ===== -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Перукарня StyleUA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Перукарня StyleUA</h1>
+  <nav>
+    <a href="index.html">Головна</a>
+    <a href="services.html">Послуги</a>
+    <a href="contacts.html">Контакти</a>
+  </nav>
+</header>
+<main>
+  <h2>Ласкаво просимо!</h2>
+  <p>StyleUA — сучасна перукарня для всієї родини. Якісні послуги та доступні ціни.</p>
+</main>
+<footer>
+  <p>Розробник: Курбанов Максим, ФЕМП-3-13</p>
+</footer>
+</body>
+</html>
+
+<!-- ===== services.html ===== -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Послуги</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Наші послуги</h1>
+  <nav>
+    <a href="index.html">Головна</a>
+    <a href="services.html">Послуги</a>
+    <a href="contacts.html">Контакти</a>
+  </nav>
+</header>
+<main>
+  <ul id="serviceList"></ul>
+</main>
+<footer>
+  <p>Розробник: Курбанов Максим, ФЕМП-3-13</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- ===== contacts.html ===== -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Контакти</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Контакти</h1>
+  <nav>
+    <a href="index.html">Головна</a>
+    <a href="services.html">Послуги</a>
+    <a href="contacts.html">Контакти</a>
+  </nav>
+</header>
+<main>
+  <form id="feedbackForm">
+    <input type="text" placeholder="Ваше ім'я" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Повідомлення"></textarea>
+    <button type="submit">Надіслати</button>
+  </form>
+  <p id="result"></p>
+</main>
+<footer>
+  <p>Розробник: Курбанов Максим, ФЕМП-3-13</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- ===== style.css ===== -->
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+header, footer { background:#333; color:#fff; padding:10px; text-align:center; }
+nav a { color:#fff; margin:0 10px; text-decoration:none; }
+main { padding:20px; }
+
+<!-- ===== script.js ===== -->
+const services = [
+  { name: "Чоловіча стрижка", price: 300 },
+  { name: "Жіноча стрижка", price: 450 },
+  { name: "Фарбування", price: 800 }
+];
+
+const list = document.getElementById("serviceList");
+if (list) {
+  services.forEach(s => {
+    const li = document.createElement("li");
+    li.textContent = `${s.name} — ${s.price} грн`;
+    list.appendChild(li);
+  });
+}
+
+const form = document.getElementById("feedbackForm");
+if (form) {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    document.getElementById("result").textContent = "Дякуємо! Повідомлення оброблено.";
+  });
+}
